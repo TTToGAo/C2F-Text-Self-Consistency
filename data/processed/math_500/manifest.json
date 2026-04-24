@@ -1,0 +1,8 @@
+{
+  "dataset_key": "math-500",
+  "official_name": "MATH-500",
+  "num_rows": 500,
+  "source_files": [
+    "data/raw/math_500/downloads/test.jsonl"
+  ]
+}

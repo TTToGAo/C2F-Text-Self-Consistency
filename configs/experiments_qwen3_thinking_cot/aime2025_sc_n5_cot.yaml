@@ -1,0 +1,9 @@
+_base_:
+  - "../default_config.yaml"
+  - "../models/qwen3_4b_thinking_2507_vllm.yaml"
+  - "../datasets/aime2025_local.yaml"
+  - "../prompts/thinking_boxed.yaml"
+  - "../strategies/self_consistency_n5.yaml"
+
+model:
+  max_new_tokens: 81920

@@ -1,0 +1,13 @@
+_base_:
+  - "../default_config.yaml"
+  - "../models/qwen3_4b_thinking_2507_vllm.yaml"
+  - "../datasets/math_500_local.yaml"
+  - "../prompts/thinking_boxed.yaml"
+  - "../strategies/greedy_official.yaml"
+
+data:
+  num_samples_to_eval: 3
+
+experiment:
+  run_name: "smoke_vllm_math500_greedy"
+  output_dir: "outputs/math-500/smoke_vllm_greedy"

@@ -1,0 +1,5 @@
+_base_:
+  - "../default_config.yaml"
+  - "../datasets/math_500_local.yaml"
+  - "../prompts/cot_boxed.yaml"
+  - "../strategies/self_consistency_n9.yaml"

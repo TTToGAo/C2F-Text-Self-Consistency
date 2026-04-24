@@ -1,0 +1,5 @@
+_base_:
+  - "../default_config.yaml"
+  - "../datasets/aime2025_local.yaml"
+  - "../prompts/direct_answer_boxed.yaml"
+  - "../strategies/self_consistency_n25.yaml"

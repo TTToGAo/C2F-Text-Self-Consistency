@@ -1,0 +1,4 @@
+
+data:
+  dataset_key: "aime2024"
+  dataset_file: "data/processed/aime2024/test.jsonl"

@@ -1,0 +1,6 @@
+prompt:
+  style: "thinking_boxed"
+  user_template: |
+    {question}
+
+    Please reason step by step, and put your final answer within \boxed{{}}.

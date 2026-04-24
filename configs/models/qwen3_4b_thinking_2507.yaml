@@ -1,0 +1,10 @@
+model:
+  name: "/data0/modelscope/models/Qwen3-4B-Thinking-2507"
+  tokenizer_name: "/data0/modelscope/models/Qwen3-4B-Thinking-2507"
+  enable_thinking: true
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 20
+  min_p: 0.0
+  max_new_tokens: 32768
+  generation_batch_size: 5

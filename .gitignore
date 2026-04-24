@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Virtualenv / conda
+.venv/
+venv/
+env/
+.conda-env/
+.conda-pkgs/
+
+# Caches
+.cache/
+.hf-cache/
+.pip-cache/
+.mplconfig/
+.ipynb_checkpoints/
+
+# Runtime artifacts — reproducible from configs + scripts
+outputs/
+logs/
+
+# Large raw benchmark dumps (processed small jsonls are kept)
+data/raw/
+data/downloads/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store

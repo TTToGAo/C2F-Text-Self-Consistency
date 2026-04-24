@@ -1,0 +1,64 @@
+defaults:
+  cache_dir: "data/raw/.hf-cache"
+  save_raw_dataset: true
+
+datasets:
+  math-500:
+    official_name: "MATH-500"
+    dataset_path: "HuggingFaceH4/MATH-500"
+    split: "test"
+    raw_dir: "data/raw/math_500"
+    processed_dir: "data/processed/math_500"
+    task_type: "math_open"
+    direct_files:
+      - source_label: "test"
+        format: "json"
+        url: "https://huggingface.co/datasets/HuggingFaceH4/MATH-500/resolve/main/test.jsonl"
+    question_fields: ["problem", "question", "Problem", "Question"]
+    answer_fields: ["answer", "ground_truth_answer", "Answer", "final_answer"]
+    solution_fields: ["solution", "Solution", "reference_solution"]
+    task_id_fields: ["unique_id", "id", "ID"]
+    metadata_fields: ["subject", "level", "type"]
+
+  aime2024:
+    official_name: "AIME 2024"
+    dataset_path: "HuggingFaceH4/aime_2024"
+    split: "train"
+    raw_dir: "data/raw/aime2024"
+    processed_dir: "data/processed/aime2024"
+    task_type: "math_open"
+    direct_files:
+      - source_label: "train"
+        format: "parquet"
+        url: "https://huggingface.co/datasets/HuggingFaceH4/aime_2024/resolve/main/data/train-00000-of-00001.parquet"
+    question_fields: ["problem", "question", "Problem", "Question"]
+    answer_fields: ["answer", "ground_truth_answer", "Answer"]
+    solution_fields: ["solution", "Solution"]
+    task_id_fields: ["unique_id", "id", "ID"]
+    metadata_fields: ["year", "url", "source", "subject"]
+
+  aime2025:
+    official_name: "AIME 2025"
+    dataset_path: "opencompass/AIME2025"
+    raw_dir: "data/raw/aime2025"
+    processed_dir: "data/processed/aime2025"
+    task_type: "math_open"
+    direct_files:
+      - source_label: "AIME2025-I"
+        format: "json"
+        url: "https://huggingface.co/datasets/opencompass/AIME2025/resolve/main/aime2025-I.jsonl"
+      - source_label: "AIME2025-II"
+        format: "json"
+        url: "https://huggingface.co/datasets/opencompass/AIME2025/resolve/main/aime2025-II.jsonl"
+    question_fields: ["question", "problem", "Question", "Problem"]
+    answer_fields: ["answer", "ground_truth_answer", "Answer"]
+    solution_fields: ["solution", "Solution"]
+    task_id_fields: ["unique_id", "id", "ID"]
+    metadata_fields: ["url", "source", "subject"]
+    sources:
+      - dataset_name: "AIME2025-I"
+        split: "test"
+        source_label: "AIME2025-I"
+      - dataset_name: "AIME2025-II"
+        split: "test"
+        source_label: "AIME2025-II"

@@ -1,0 +1,16 @@
+model:
+  name: "/data0/modelscope/models/Qwen3-4B-Thinking-2507"
+  tokenizer_name: "/data0/modelscope/models/Qwen3-4B-Thinking-2507"
+  backend: "vllm"
+  enable_thinking: true
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 20
+  min_p: 0.0
+  max_new_tokens: 32768
+  vllm_gpu_memory_utilization: 0.85
+  vllm_prompt_headroom: 2048
+  vllm_enforce_eager: false
+  # Auto-retry samples that hit max_new_tokens with a 2x budget.
+  length_retry_enabled: true
+  length_retry_max_tokens_multiplier: 2.0

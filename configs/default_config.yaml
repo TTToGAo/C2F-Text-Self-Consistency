@@ -1,0 +1,77 @@
+project:
+  name: "C2F-Text-Self-Consistency"
+  description: "Text-only self-consistency experiments for math QA"
+  seed: 42
+
+runtime:
+  device_preference: "cuda"
+  precision_preference: "bfloat16"
+  allow_tf32: true
+  seed: 42
+  process_title: ""
+
+logging:
+  level: "INFO"
+  save_to_file: false
+  filename: "logs/{experiment.run_name}.log"
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
+
+model:
+  name: "/data0/modelscope/models/Qwen3-4B-Instruct-2507"
+  tokenizer_name: "/data0/modelscope/models/Qwen3-4B-Instruct-2507"
+  device_map: "auto"
+  torch_dtype: "bfloat16"
+  trust_remote_code: false
+  local_files_only: true
+  cache_dir: ""
+  do_sample: true
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  min_p: 0.0
+  presence_penalty: 0.0
+  repetition_penalty: 1.0
+  max_new_tokens: 16384
+  min_new_tokens: 0
+  enable_thinking: null
+
+generation:
+  mode: "greedy"
+  num_samples: 1
+
+prompt:
+  style: "direct_answer_boxed"
+  system_prompt: "You are a careful and concise math assistant."
+  user_template: ""
+
+data:
+  dataset_key: "math-500"
+  dataset_file: "data/processed/math_500/test.jsonl"
+  batch_size: 1
+  num_samples_to_eval: 0
+  task_id_field: "task_id"
+  question_field: "question"
+  answer_field: "answer"
+  task_type: "math_open"
+
+evaluation:
+  correct_threshold: 1.0
+
+experiment:
+  run_name: "{data.dataset_id.slug}_{generation.mode}_{prompt.style}_n{generation.num_samples}_{model.id.slug}"
+  output_dir: "outputs/{data.dataset_id.slug}/{experiment.run_name}"
+  predictions_filename: "predictions.jsonl"
+  metrics_filename: "summary_metrics.json"
+  effective_config_filename: "effective_config.yaml"
+  save_effective_config: true
+  save_predictions: true
+  save_metrics: true
+  save_prompt_text: true
+  resume_from_predictions: true
+
+summary:
+  enabled: true
+  outputs_root: "outputs"
+  output_dir: "outputs/summary"
+  json_filename: "summary.json"
+  csv_filename: "summary.csv"

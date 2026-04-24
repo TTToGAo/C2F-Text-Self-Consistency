@@ -1,0 +1,13 @@
+
+prompt:
+  style: "direct_answer_boxed"
+  system_prompt: "You are a precise math assistant. Do not output any reasoning, derivation, or explanation. Return only the final answer, preserving any required units or symbols, and make the entire response a single \\boxed{} expression."
+  user_template: |
+    Solve the following math problem.
+
+    {question}
+
+    Return only the final answer.
+    Do not show any reasoning, derivation, or explanation.
+    Preserve any units or symbols required by the problem statement.
+    Your entire response must be exactly one \boxed{{}} expression.

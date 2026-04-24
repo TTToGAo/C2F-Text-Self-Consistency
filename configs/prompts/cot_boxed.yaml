@@ -1,0 +1,9 @@
+
+prompt:
+  style: "cot_boxed"
+  user_template: |
+    Solve the following math problem.
+
+    {question}
+
+    Please reason step by step, and put your final answer in \boxed{{}}.

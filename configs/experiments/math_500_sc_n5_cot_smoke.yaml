@@ -1,0 +1,10 @@
+_base_: "./math_500_sc_n5_cot.yaml"
+
+data:
+  num_samples_to_eval: 2
+
+experiment:
+  run_name: "math_500_sc_n5_cot_smoke_cfgfix_n{data.num_samples_to_eval}_{model.id.slug}"
+
+model:
+  max_new_tokens: 512

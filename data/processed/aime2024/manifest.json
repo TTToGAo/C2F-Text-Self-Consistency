@@ -1,0 +1,8 @@
+{
+  "dataset_key": "aime2024",
+  "official_name": "AIME 2024",
+  "num_rows": 30,
+  "source_files": [
+    "data/raw/aime2024/downloads/train.parquet"
+  ]
+}
